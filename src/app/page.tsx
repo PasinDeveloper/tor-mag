@@ -13,7 +13,8 @@ export default function Home() {
               Upload a torrent file.
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-(--foreground-muted) sm:text-base">
-              Drop a `.torrent` file or click the upload area to inspect it immediately.
+              Drop a `.torrent` file or click the upload area to inspect it
+              immediately.
             </p>
           </div>
 

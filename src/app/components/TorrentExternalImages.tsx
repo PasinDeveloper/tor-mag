@@ -51,8 +51,8 @@ export default function TorrentExternalImages({
               No external screenshots yet
             </p>
             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-(--foreground-muted)">
-              Whatslink did not return screenshot previews for this torrent, so the
-              workspace keeps the focus on metadata instead.
+              Whatslink did not return screenshot previews for this torrent, so
+              the workspace keeps the focus on metadata instead.
             </p>
           </div>
         )}

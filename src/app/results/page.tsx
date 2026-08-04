@@ -48,7 +48,7 @@ export default function ResultsPage() {
   const [allCopied, setAllCopied] = useState(false);
   const [selectedTorrent, setSelectedTorrent] = useState<number | null>(null);
   const [externalImages, setExternalImages] = useState<WhatslinkImages | null>(
-    null
+    null,
   );
   const [loadingImages, setLoadingImages] = useState(false);
 
@@ -97,7 +97,9 @@ export default function ResultsPage() {
 
       setLoadingImages(true);
       setExternalImages(null);
-      const images = await fetchWhatslinkImages(torrentData[selectedTorrent].magnet);
+      const images = await fetchWhatslinkImages(
+        torrentData[selectedTorrent].magnet,
+      );
       setExternalImages(images);
       setLoadingImages(false);
     }
@@ -205,7 +207,9 @@ export default function ResultsPage() {
         if (response.ok && result.infoHash) {
           newTorrents.push(result);
         } else {
-          setError(`Error parsing ${file.name}: ${result.error || "Unknown error"}`);
+          setError(
+            `Error parsing ${file.name}: ${result.error || "Unknown error"}`,
+          );
         }
       } catch (uploadError) {
         console.error(`Error parsing .torrent file: ${file.name}`, uploadError);
@@ -240,10 +244,14 @@ export default function ResultsPage() {
   };
 
   const removeTorrent = (index: number) => {
-    setTorrentData((prev) => prev.filter((_, currentIndex) => currentIndex !== index));
+    setTorrentData((prev) =>
+      prev.filter((_, currentIndex) => currentIndex !== index),
+    );
 
     if (selectedTorrent === index) {
-      setSelectedTorrent(torrentData.length > 1 ? Math.max(0, index - 1) : null);
+      setSelectedTorrent(
+        torrentData.length > 1 ? Math.max(0, index - 1) : null,
+      );
       return;
     }
 
@@ -262,9 +270,11 @@ export default function ResultsPage() {
     return null;
   }
 
-  const selectedItem = selectedTorrent !== null ? torrentData[selectedTorrent] : null;
+  const selectedItem =
+    selectedTorrent !== null ? torrentData[selectedTorrent] : null;
   const heroImage = externalImages?.screenshots?.[0]?.screenshot ?? null;
-  const screenshotUrls = externalImages?.screenshots?.map((item) => item.screenshot) || [];
+  const screenshotUrls =
+    externalImages?.screenshots?.map((item) => item.screenshot) || [];
   const hasVisualMedia = Boolean(heroImage || screenshotUrls.length > 0);
 
   return (
@@ -289,7 +299,9 @@ export default function ResultsPage() {
                 <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-white/10 bg-white/5">
                   <Upload className="h-9 w-9 text-(--accent)" />
                 </div>
-                <p className="stage-label mt-6 text-(--accent)/90">Ready when you are</p>
+                <p className="stage-label mt-6 text-(--accent)/90">
+                  Ready when you are
+                </p>
                 <h3 className="display-title mt-3 text-4xl text-foreground sm:text-5xl">
                   No torrents added yet.
                 </h3>
@@ -318,9 +330,10 @@ export default function ResultsPage() {
                       Inspect one torrent at a time.
                     </h1>
                     <p className="mt-3 max-w-xl text-sm leading-7 text-(--foreground-muted) sm:text-base">
-                      {torrentData.length} torrent{torrentData.length !== 1 ? "s" : ""}{" "}
-                      loaded. Compare entries from the queue, then review the
-                      selected item in detail.
+                      {torrentData.length} torrent
+                      {torrentData.length !== 1 ? "s" : ""} loaded. Compare
+                      entries from the queue, then review the selected item in
+                      detail.
                     </p>
                   </div>
 
@@ -390,7 +403,8 @@ export default function ResultsPage() {
                                   Banner Preview
                                 </p>
                                 <p className="mt-2 max-w-md text-sm leading-6 text-white/78">
-                                  First available screenshot promoted as a cinematic hero.
+                                  First available screenshot promoted as a
+                                  cinematic hero.
                                 </p>
                               </div>
                             </div>
@@ -399,7 +413,9 @@ export default function ResultsPage() {
                       </div>
                     ) : null}
 
-                    <div className={`order-1 flex min-h-80 flex-col ${hasVisualMedia || loadingImages ? "xl:order-2" : ""}`}>
+                    <div
+                      className={`order-1 flex min-h-80 flex-col ${hasVisualMedia || loadingImages ? "xl:order-2" : ""}`}
+                    >
                       <TorrentHeader
                         torrent={selectedItem}
                         index={selectedTorrent ?? 0}
@@ -417,14 +433,16 @@ export default function ResultsPage() {
                       </span>
                     </div>
                   ) : screenshotUrls.length > 0 ? (
-                    <TorrentExternalImages
-                      screenshots={screenshotUrls}
-                    />
+                    <TorrentExternalImages screenshots={screenshotUrls} />
                   ) : null}
 
                   <div className="grid gap-6 2xl:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] 2xl:items-start">
                     <div className="space-y-6">
-                      <TorrentInfoCard title="Basic Information" icon={Info} eyebrow="Metadata">
+                      <TorrentInfoCard
+                        title="Basic Information"
+                        icon={Info}
+                        eyebrow="Metadata"
+                      >
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                           <div className="rounded-[1.15rem] border border-(--border) bg-white/3 p-4">
                             <div className="flex items-center">
@@ -446,7 +464,9 @@ export default function ResultsPage() {
                                   Created:
                                 </span>
                                 <span className="ml-2 text-sm text-foreground">
-                                  {new Date(selectedItem.created).toLocaleDateString()}
+                                  {new Date(
+                                    selectedItem.created,
+                                  ).toLocaleDateString()}
                                 </span>
                               </div>
                             </div>
@@ -482,7 +502,11 @@ export default function ResultsPage() {
                         </div>
                       </TorrentInfoCard>
 
-                      <TorrentInfoCard title="Size Information" icon={Database} eyebrow="Payload">
+                      <TorrentInfoCard
+                        title="Size Information"
+                        icon={Database}
+                        eyebrow="Payload"
+                      >
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                           <div className="rounded-[1.15rem] border border-(--border) bg-white/3 p-4">
                             <div className="flex items-center">
@@ -575,40 +599,51 @@ export default function ResultsPage() {
                       >
                         {selectedItem.files.length > 0 ? (
                           <div className="space-y-2 max-h-128 overflow-y-auto pr-1">
-                            {selectedItem.files.map((file: TorrentFile, index: number) => (
-                              <div
-                                key={index}
-                                className="flex items-center justify-between gap-3 rounded-2xl border border-(--border) bg-white/3 p-3"
-                              >
-                                <div className="flex min-w-0 flex-1 items-center">
-                                  {getFileIcon(file.name)}
-                                  <span className="ml-2 truncate text-sm text-foreground">
-                                    {Array.isArray(file.path) ? file.path.join("/") : file.path}
+                            {selectedItem.files.map(
+                              (file: TorrentFile, index: number) => (
+                                <div
+                                  key={index}
+                                  className="flex items-center justify-between gap-3 rounded-2xl border border-(--border) bg-white/3 p-3"
+                                >
+                                  <div className="flex min-w-0 flex-1 items-center">
+                                    {getFileIcon(file.name)}
+                                    <span className="ml-2 truncate text-sm text-foreground">
+                                      {Array.isArray(file.path)
+                                        ? file.path.join("/")
+                                        : file.path}
+                                    </span>
+                                  </div>
+                                  <span className="ml-2 text-sm text-(--foreground-muted)">
+                                    {formatFileSize(file.length)}
                                   </span>
                                 </div>
-                                <span className="ml-2 text-sm text-(--foreground-muted)">
-                                  {formatFileSize(file.length)}
-                                </span>
-                              </div>
-                            ))}
+                              ),
+                            )}
                           </div>
                         ) : (
                           <div className="rounded-[1.15rem] border border-(--border) bg-white/3 p-4 text-sm leading-6 text-(--foreground-muted)">
-                            No file list is available from the magnet link alone yet.
+                            No file list is available from the magnet link alone
+                            yet.
                           </div>
                         )}
                       </TorrentInfoCard>
                     </div>
 
                     <div className="space-y-6 2xl:pt-0">
-                      <TorrentInfoCard title="Workspace Snapshot" icon={Radar} eyebrow="Overview">
+                      <TorrentInfoCard
+                        title="Workspace Snapshot"
+                        icon={Radar}
+                        eyebrow="Overview"
+                      >
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div className="rounded-[1.15rem] border border-(--border) bg-white/3 p-4">
                             <p className="text-[0.68rem] uppercase tracking-[0.24em] text-(--foreground-muted)">
                               Current selection
                             </p>
                             <p className="mt-3 text-2xl font-semibold text-foreground">
-                              {selectedTorrent !== null ? selectedTorrent + 1 : 0}
+                              {selectedTorrent !== null
+                                ? selectedTorrent + 1
+                                : 0}
                             </p>
                           </div>
 

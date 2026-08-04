@@ -3,7 +3,9 @@ import type { TorrentData } from "../types/torrent";
 const BTIH_PREFIX = "urn:btih:";
 
 const uniqueValues = (values: string[]): string[] => {
-  return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
+  return Array.from(
+    new Set(values.map((value) => value.trim()).filter(Boolean)),
+  );
 };
 
 export function parseMagnetLink(input: string): TorrentData {

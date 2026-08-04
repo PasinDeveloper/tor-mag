@@ -57,7 +57,8 @@ export default function TorrentSidebar({
           Add more entries.
         </h2>
         <p className="mt-2 max-w-sm text-sm leading-6 text-(--foreground-muted)">
-          Add another `.torrent` file or magnet link without leaving the current result.
+          Add another `.torrent` file or magnet link without leaving the current
+          result.
         </p>
       </div>
 
@@ -129,7 +130,9 @@ export default function TorrentSidebar({
           <div className="mt-4 rounded-[1.25rem] border border-(--danger)/25 bg-[rgba(255,107,107,0.08)] p-3">
             <div className="flex items-center">
               <AlertCircle className="mr-2 h-4 w-4 text-(--danger)" />
-              <span className="text-xs leading-5 text-[rgba(255,196,196,0.92)]">{error}</span>
+              <span className="text-xs leading-5 text-[rgba(255,196,196,0.92)]">
+                {error}
+              </span>
             </div>
           </div>
         )}

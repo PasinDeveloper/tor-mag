@@ -45,7 +45,7 @@ export default function TorrentConverter() {
           torrents.push(result);
         } else {
           setError(
-            `Error parsing ${file.name}: ${result.error || "Unknown error"}`
+            `Error parsing ${file.name}: ${result.error || "Unknown error"}`,
           );
         }
       } catch (uploadError) {
@@ -112,7 +112,9 @@ export default function TorrentConverter() {
     router.push("/results");
   };
 
-  const handleMagnetSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleMagnetSubmit = async (
+    event: React.FormEvent<HTMLFormElement>,
+  ) => {
     event.preventDefault();
     setError(null);
 
@@ -171,7 +173,9 @@ export default function TorrentConverter() {
               </div>
               <div>
                 <p className="text-2xl font-semibold text-foreground sm:text-3xl">
-                  {isProcessing ? "Processing files..." : "Drop .torrent files here"}
+                  {isProcessing
+                    ? "Processing files..."
+                    : "Drop .torrent files here"}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-(--foreground-muted)">
                   {isProcessing
@@ -192,7 +196,10 @@ export default function TorrentConverter() {
           </div>
         )}
 
-        <form onSubmit={handleMagnetSubmit} className="rounded-[1.5rem] border border-white/10 bg-black/18 p-4 sm:p-5">
+        <form
+          onSubmit={handleMagnetSubmit}
+          className="rounded-[1.5rem] border border-white/10 bg-black/18 p-4 sm:p-5"
+        >
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Link2 className="h-4 w-4 text-(--accent)" />
             Paste a magnet link

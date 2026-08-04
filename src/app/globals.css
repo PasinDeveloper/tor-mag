@@ -42,8 +42,16 @@ body {
   font-family: var(--font-manrope), sans-serif;
   min-height: 100vh;
   background-image:
-    radial-gradient(circle at top left, rgba(217, 163, 95, 0.18), transparent 28%),
-    radial-gradient(circle at 80% 0%, rgba(122, 162, 247, 0.12), transparent 24%),
+    radial-gradient(
+      circle at top left,
+      rgba(217, 163, 95, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(122, 162, 247, 0.12),
+      transparent 24%
+    ),
     linear-gradient(180deg, #090b11 0%, #05060a 100%);
 }
 
@@ -104,7 +112,13 @@ button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 16%, transparent 84%, rgba(255, 255, 255, 0.02));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    transparent 16%,
+    transparent 84%,
+    rgba(255, 255, 255, 0.02)
+  );
 }
 
 .panel {
@@ -133,7 +147,13 @@ button {
 }
 
 .hairline {
-  background: linear-gradient(90deg, transparent 0%, rgba(246, 236, 216, 0.2) 16%, rgba(246, 236, 216, 0.08) 50%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(246, 236, 216, 0.2) 16%,
+    rgba(246, 236, 216, 0.08) 50%,
+    transparent 100%
+  );
 }
 
 .stage-frame {
@@ -142,7 +162,11 @@ button {
   border: 1px solid var(--stage-line);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%),
-    radial-gradient(circle at top right, rgba(122, 162, 247, 0.08), transparent 28%),
+    radial-gradient(
+      circle at top right,
+      rgba(122, 162, 247, 0.08),
+      transparent 28%
+    ),
     linear-gradient(180deg, rgba(12, 14, 20, 0.96), rgba(8, 9, 14, 0.98));
   box-shadow: var(--shadow);
 }

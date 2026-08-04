@@ -84,9 +84,7 @@ export default function TorrentHeader({
               {torrent.primaryCover && (
                 <div className="flex items-center">
                   <FileImage className="mr-1.5 h-4 w-4 text-(--accent-cool)" />
-                  <span className="text-(--accent-cool)">
-                    Has Cover
-                  </span>
+                  <span className="text-(--accent-cool)">Has Cover</span>
                 </div>
               )}
             </div>
