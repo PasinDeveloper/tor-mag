@@ -2,11 +2,24 @@ import TorrentConverter from "./components/TorrentConverter";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center min-h-screen p-4 md:p-8 bg-gray-50 dark:bg-gray-900">
-      <h1 className="text-xl md:text-2xl font-bold mb-6 mt-10 text-center text-gray-900 dark:text-gray-100">
-        .torrent to Magnet Link Converter
-      </h1>
-      <TorrentConverter />
-    </div>
+    <main className="app-shell overflow-hidden px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-4xl items-center justify-center">
+        <section className="w-full">
+          <div className="mb-8 text-center sm:mb-10">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-(--foreground-muted)">
+              .torrent to magnet link converter
+            </p>
+            <h1 className="display-title text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
+              Upload a torrent file.
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-(--foreground-muted) sm:text-base">
+              Drop a `.torrent` file or click the upload area to inspect it immediately.
+            </p>
+          </div>
+
+          <TorrentConverter />
+        </section>
+      </div>
+    </main>
   );
 }

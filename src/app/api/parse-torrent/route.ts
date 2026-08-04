@@ -157,6 +157,8 @@ export async function POST(request: NextRequest) {
       imageFiles,
       coverImages,
       primaryCover,
+      source: "torrent",
+      metadataStatus: "resolved",
     };
 
     return NextResponse.json(response);

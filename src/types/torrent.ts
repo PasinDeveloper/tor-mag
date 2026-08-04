@@ -18,6 +18,9 @@ export interface CoverImage {
   length: number;
 }
 
+export type TorrentSource = "torrent" | "magnet";
+export type TorrentMetadataStatus = "resolved" | "partial";
+
 export interface TorrentData {
   infoHash: string;
   magnet: string;
@@ -39,6 +42,8 @@ export interface TorrentData {
   imageFiles: TorrentImageFile[];
   coverImages: CoverImage[];
   primaryCover: CoverImage | null;
+  source: TorrentSource;
+  metadataStatus: TorrentMetadataStatus;
 }
 
 export interface TorrentParserFile {
