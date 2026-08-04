@@ -41,7 +41,7 @@ const isPotentialCover = (file: TorrentParserFile): boolean => {
 };
 
 const normalizePieces = (
-  pieces?: TorrentParserMetadata["pieces"]
+  pieces?: TorrentParserMetadata["pieces"],
 ): string[] => {
   if (!Array.isArray(pieces)) {
     return [];
@@ -56,7 +56,7 @@ const normalizePieces = (
 };
 
 const buildImagePayload = (
-  files: TorrentParserFile[]
+  files: TorrentParserFile[],
 ): {
   imageFiles: TorrentImageFile[];
   coverImages: CoverImage[];
@@ -72,7 +72,7 @@ const buildImagePayload = (
       }
       return largest;
     },
-    null
+    null,
   );
 
   const mapToImage = (file: TorrentParserFile): CoverImage => ({
@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     if (!torrent?.infoHash) {
       return NextResponse.json(
         { error: "Could not parse torrent file" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -157,6 +157,8 @@ export async function POST(request: NextRequest) {
       imageFiles,
       coverImages,
       primaryCover,
+      source: "torrent",
+      metadataStatus: "resolved",
     };
 
     return NextResponse.json(response);
@@ -164,7 +166,7 @@ export async function POST(request: NextRequest) {
     console.error("Error parsing torrent:", error);
     return NextResponse.json(
       { error: "Failed to parse torrent file" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -2,6 +2,7 @@
 
 import React from "react";
 import {
+  AlertCircle,
   FileText,
   Copy,
   Check,
@@ -29,44 +30,61 @@ export default function TorrentHeader({
   formatFileSize,
 }: TorrentHeaderProps) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border h-full w-full border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col">
-      <div className="p-4 md:p-6 border-b border-gray-200 dark:border-gray-700 flex-1">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-4 md:gap-0">
+    <div className="stage-frame flex h-full w-full flex-col overflow-hidden rounded-4xl">
+      <div className="flex-1 border-b border-(--border) p-5 sm:p-6 lg:p-7">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex-1 min-w-0 max-w-full">
-            <div className="flex items-center mb-2">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
-                <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <div className="mb-3 flex flex-wrap items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/6">
+                <FileText className="h-4 w-4 text-(--accent)" />
               </div>
-              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <span className="stage-label text-(--foreground-muted)">
                 Torrent {index + 1}
               </span>
+              {torrent.source === "magnet" && (
+                <span className="rounded-full border border-(--accent)/20 bg-[rgba(217,163,95,0.12)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                  Magnet
+                </span>
+              )}
+              {torrent.metadataStatus === "partial" && (
+                <span className="rounded-full border border-(--accent-cool)/20 bg-[rgba(122,162,247,0.12)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-(--accent-cool)">
+                  Partial metadata
+                </span>
+              )}
             </div>
-            <h3 className="text-lg w-full md:max-w-2xl font-semibold text-gray-900 truncate dark:text-gray-100 mb-2">
+            <h3 className="display-title mb-4 w-full wrap-anywhere text-[2.35rem] leading-[1.02] text-foreground sm:text-[2.6rem] lg:max-w-3xl lg:text-[2.7rem]">
               {torrent.name}
             </h3>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+            {torrent.metadataStatus === "partial" && (
+              <div className="mb-4 flex items-start gap-3 rounded-[1.2rem] border border-(--accent-cool)/20 bg-[rgba(122,162,247,0.08)] px-4 py-3 text-sm text-(--foreground-muted)">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-(--accent-cool)" />
+                <p>
+                  Parsed directly from the magnet link. Deep torrent metadata is
+                  not available yet.
+                </p>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm text-(--foreground-muted)">
               <div className="flex items-center">
-                <Hash className="w-4 h-4 mr-1" />
-                <span className="font-mono truncate max-w-[100px] md:max-w-none">
+                <Hash className="mr-1.5 h-4 w-4 text-(--accent)" />
+                <span className="max-w-55 truncate font-mono md:max-w-none">
                   {torrent.infoHash}
                 </span>
               </div>
               <div className="flex items-center">
-                <HardDrive className="w-4 h-4 mr-1" />
+                <HardDrive className="mr-1.5 h-4 w-4 text-(--accent-cool)" />
                 <span>{formatFileSize(torrent.totalSize)}</span>
               </div>
               <div className="flex items-center">
-                <Folder className="w-4 h-4 mr-1" />
+                <Folder className="mr-1.5 h-4 w-4 text-(--accent)" />
                 <span>
                   {torrent.fileCount} file{torrent.fileCount !== 1 ? "s" : ""}
                 </span>
               </div>
               {torrent.primaryCover && (
                 <div className="flex items-center">
-                  <FileImage className="w-4 h-4 mr-1 text-green-600 dark:text-green-400" />
-                  <span className="text-green-600 dark:text-green-400">
-                    Has Cover
-                  </span>
+                  <FileImage className="mr-1.5 h-4 w-4 text-(--accent-cool)" />
+                  <span className="text-(--accent-cool)">Has Cover</span>
                 </div>
               )}
             </div>
@@ -74,41 +92,40 @@ export default function TorrentHeader({
 
           <button
             onClick={() => onCopy(torrent.magnet, index)}
-            className="p-2 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 self-end md:self-start"
+            className="self-end rounded-full border border-white/8 bg-white/4 p-3 text-(--foreground-muted) transition-colors duration-200 hover:border-(--accent)/40 hover:text-foreground md:self-start"
             title="Copy magnet link"
           >
             {copiedIndex === index ? (
-              <Check className="w-5 h-5 text-green-500" />
+              <Check className="h-5 w-5 text-(--accent-cool)" />
             ) : (
-              <Copy className="w-5 h-5" />
+              <Copy className="h-5 w-5" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Magnet Link */}
-      <div className="px-4 md:px-6 py-4 bg-gray-50 dark:bg-gray-900 mt-auto border-t border-gray-200 dark:border-gray-700">
-        <div className="flex items-center mb-2">
-          <Magnet className="w-4 h-4 text-blue-600 dark:text-blue-400 mr-2" />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+      <div className="mt-auto border-t border-(--border) bg-black/20 px-5 py-5 sm:px-6 lg:px-7">
+        <div className="mb-3 flex items-center">
+          <Magnet className="mr-2 h-4 w-4 text-(--accent)" />
+          <span className="stage-label text-(--foreground-muted)">
             Magnet Link
           </span>
         </div>
-        <div className="flex items-stretch bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden group hover:border-blue-400 dark:hover:border-blue-500 transition-colors">
-          <div className="flex-1 p-3 min-w-0 flex items-center">
-            <code className="font-mono text-xs text-gray-600 dark:text-gray-300 truncate w-full select-all">
+        <div className="group flex items-stretch overflow-hidden rounded-[1.15rem] border border-(--border) bg-white/4 transition-colors hover:border-(--accent)/45">
+          <div className="flex min-w-0 flex-1 items-center p-3 sm:p-4">
+            <code className="w-full truncate font-mono text-[11px] text-(--foreground-muted) select-all sm:text-xs">
               {torrent.magnet}
             </code>
           </div>
           <button
             onClick={() => onCopy(torrent.magnet, index)}
-            className="px-4 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/30 border-l border-gray-200 dark:border-gray-700 transition-colors flex items-center justify-center group-hover:border-blue-400 dark:group-hover:border-blue-500"
+            className="flex items-center justify-center border-l border-(--border) bg-black/18 px-4 transition-colors group-hover:border-(--accent)/45 group-hover:bg-[rgba(217,163,95,0.08)]"
             title="Copy Magnet Link"
           >
             {copiedIndex === index ? (
-              <Check className="w-4 h-4 text-green-500" />
+              <Check className="h-4 w-4 text-(--accent-cool)" />
             ) : (
-              <Copy className="w-4 h-4 text-gray-400 dark:text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400" />
+              <Copy className="h-4 w-4 text-(--foreground-muted) group-hover:text-foreground" />
             )}
           </button>
         </div>
